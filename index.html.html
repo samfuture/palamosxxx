@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Palamós — Architecture That Emerges</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0d0c0b;--bg2:#131210;--bg3:#1a1816;--bg4:#1f1d1a;
+  --red:#c0392b;--red-dim:#7a2318;--red-glow:rgba(192,57,43,0.10);
+  --cream:#e8e0d4;--muted:#7a756d;--muted2:#5a5550;
+  --border:rgba(232,224,212,0.07);--border-red:rgba(192,57,43,0.28);
+  --ff-serif:'Georgia','Times New Roman',serif;
+  --ff-mono:'Courier New',monospace;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--cream);font-family:var(--ff-serif);font-size:16px;line-height:1.75;overflow-x:hidden}
+::selection{background:var(--red-dim);color:var(--cream)}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--red-dim)}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(13,12,11,0.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 36px;height:52px}
+.nav-logo{font-family:var(--ff-mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--red)}
+.nav-links{display:flex;gap:24px;list-style:none}
+.nav-links a{font-family:var(--ff-mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--cream)}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:80px 72px;position:relative;overflow:hidden;border-bottom:1px solid var(--border-red)}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 55% 50% at 75% 40%,rgba(192,57,43,0.06),transparent 70%),radial-gradient(ellipse 35% 55% at 20% 75%,rgba(192,57,43,0.04),transparent 70%)}
+.hero-bg{position:absolute;right:-10px;bottom:-20px;font-size:clamp(100px,16vw,240px);font-weight:700;color:rgba(192,57,43,0.035);line-height:1;pointer-events:none;user-select:none;letter-spacing:-.04em}
+.hero-label{font-family:var(--ff-mono);font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--red);margin-bottom:24px}
+.hero h1{font-size:clamp(40px,7vw,96px);font-weight:400;line-height:1.0;letter-spacing:-.02em;margin-bottom:20px;max-width:860px}
+.hero h1 em{font-style:italic;color:var(--red)}
+.hero-rule{width:56px;height:1px;background:var(--red);margin-bottom:20px}
+.hero-tag{font-style:italic;font-size:18px;color:rgba(232,224,212,.65);max-width:580px;line-height:1.6}
+
+/* ── SECTION BASE ── */
+section{padding:88px 72px;border-bottom:1px solid var(--border);position:relative}
+section:nth-child(even){background:var(--bg2)}
+section:nth-child(odd){background:var(--bg)}
+.s-label{font-family:var(--ff-mono);font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:var(--red);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.s-label::after{content:'';display:block;width:36px;height:1px;background:var(--red-dim)}
+.s-title{font-size:clamp(26px,4vw,50px);font-weight:400;line-height:1.1;letter-spacing:-.02em;margin-bottom:44px;max-width:720px}
+.divider{width:100%;height:1px;background:var(--border);margin:44px 0}
+
+/* ── PITCH SECTION ── */
+.pitch-statement{max-width:820px;margin:0 auto 0 0}
+.pitch-statement p{font-size:18px;line-height:1.85;color:rgba(232,224,212,.88);margin-bottom:22px}
+.pitch-statement strong{color:var(--cream);font-weight:600}
+.pull{border-left:2px solid var(--red);padding:18px 30px;margin:36px 0;font-style:italic;font-size:20px;line-height:1.5;color:var(--cream);background:var(--red-glow)}
+.pitch-layers{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin:40px 0}
+.pitch-layer{background:var(--bg3);border:1px solid var(--border);padding:28px 28px}
+.pitch-layer-n{font-family:var(--ff-mono);font-size:36px;color:var(--red);opacity:.15;font-weight:700;line-height:1;margin-bottom:12px}
+.pitch-layer-t{font-size:18px;font-weight:400;margin-bottom:8px}
+.pitch-layer-d{font-size:13px;color:var(--muted);line-height:1.6}
+
+/* ── TERRITORY ── */
+.layers-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin:40px 0}
+.layer{background:var(--bg3);border:1px solid var(--border);padding:36px 30px;transition:border-color .3s}
+.layer:hover{border-color:var(--border-red)}
+.layer-n{font-family:var(--ff-mono);font-size:42px;color:var(--red);opacity:.14;font-weight:700;line-height:1;margin-bottom:12px}
+.layer-t{font-size:20px;font-weight:400;margin-bottom:6px}
+.layer-s{font-family:var(--ff-mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--red);margin-bottom:16px}
+.layer-d{font-size:13px;color:var(--muted);line-height:1.6}
+
+/* ── CONCEPTS / PROPOSITIONS ── */
+.props-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-bottom:40px}
+.prop{background:var(--bg3);border:1px solid var(--border);padding:30px 34px;position:relative;overflow:hidden;transition:border-color .3s}
+.prop:hover{border-color:var(--border-red)}
+.prop::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--red);transform:scaleY(0);transform-origin:top;transition:transform .3s}
+.prop:hover::before{transform:scaleY(1)}
+.prop p{font-style:italic;font-size:17px;line-height:1.6}
+
+/* ── TEMPORAL ARCHETYPES ── */
+.archetypes{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin:40px 0}
+.archetype{background:var(--bg3);border:1px solid var(--border);padding:34px 28px}
+.arch-icon{font-size:28px;margin-bottom:16px;display:block}
+.arch-label{font-family:var(--ff-mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-bottom:10px}
+.arch-t{font-size:20px;font-weight:400;margin-bottom:14px}
+.arch-d{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:16px}
+.arch-ex{font-family:var(--ff-mono);font-size:10px;color:var(--red);border-top:1px solid var(--border-red);padding-top:12px;letter-spacing:.04em}
+
+/* ── STUDIO NOTES ── */
+.studio-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin:40px 0}
+.studio-card{background:var(--bg3);border:1px solid var(--border);padding:28px 30px}
+.studio-who{font-family:var(--ff-mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-bottom:14px}
+.studio-card ul{list-style:none;padding:0}
+.studio-card ul li{font-size:14px;color:var(--muted);padding-left:16px;position:relative;margin-bottom:8px;line-height:1.55}
+.studio-card ul li::before{content:'→';position:absolute;left:0;color:var(--red-dim);font-size:11px}
+.studio-card .note-quote{font-style:italic;font-size:15px;color:var(--cream);border-left:2px solid var(--red);padding:10px 16px;margin:12px 0;background:var(--red-glow)}
+
+/* ── DESIGN NOTES ── */
+.design-chips{display:flex;flex-wrap:wrap;gap:2px;margin:32px 0}
+.chip{background:var(--bg3);border:1px solid var(--border);padding:14px 20px;font-size:13px;color:var(--muted);line-height:1.5;flex:1;min-width:180px}
+.chip strong{display:block;color:var(--cream);font-size:11px;font-family:var(--ff-mono);letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+
+/* ── REFERENCES — ONE BY ONE ── */
+.ref-intro{color:var(--muted);font-size:14px;max-width:620px;margin-bottom:48px;line-height:1.7}
+.ref-category-header{font-family:var(--ff-mono);font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:var(--red);padding:10px 0;border-top:1px solid var(--border-red);margin:48px 0 20px;display:flex;align-items:center;gap:12px}
+.ref-category-header::after{content:'';flex:1;height:1px;background:var(--border)}
+
+.ref-card{display:grid;grid-template-columns:80px 1fr 1fr 1fr;border:1px solid var(--border);margin-bottom:2px;background:var(--bg3);transition:border-color .25s,background .25s;position:relative}
+.ref-card:hover{border-color:var(--border-red);background:var(--bg4)}
+.ref-num{background:var(--bg);border-right:1px solid var(--border);display:flex;align-items:flex-start;justify-content:center;padding:22px 0 22px;font-family:var(--ff-mono);font-size:11px;color:var(--red-dim);letter-spacing:.05em;flex-shrink:0}
+.ref-col{padding:20px 22px;border-right:1px solid var(--border)}
+.ref-col:last-child{border-right:none}
+.ref-col-head{font-family:var(--ff-mono);font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted2);margin-bottom:8px}
+.ref-name{font-size:14px;font-weight:600;color:var(--cream);line-height:1.35;margin-bottom:6px}
+.ref-tag{display:inline-block;font-family:var(--ff-mono);font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);border:1px solid var(--border-red);padding:2px 7px}
+.ref-body{font-size:12.5px;color:var(--muted);line-height:1.6}
+.ref-img{font-size:12px;color:var(--muted2);line-height:1.55;font-style:italic}
+
+/* ── SLIDES ── */
+.slides-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin:40px 0}
+.slide{background:var(--bg3);border:1px solid var(--border);padding:28px 24px;transition:border-color .25s}
+.slide:hover{border-color:var(--border-red)}
+.slide-n{font-family:var(--ff-mono);font-size:10px;color:var(--red);margin-bottom:10px}
+.slide-t{font-size:14px;font-weight:400;line-height:1.4;margin-bottom:12px;color:var(--cream)}
+.slide ul{list-style:none;padding:0;margin-bottom:14px}
+.slide ul li{font-size:11.5px;color:var(--muted);line-height:1.5;padding-left:12px;position:relative;margin-bottom:3px}
+.slide ul li::before{content:'—';position:absolute;left:0;color:var(--red-dim);font-size:9px}
+.slide-img{border-top:1px solid var(--border);padding-top:10px}
+.slide-img span{display:block;font-family:var(--ff-mono);font-size:9.5px;color:var(--red-dim);line-height:1.5;margin-bottom:2px}
+
+/* ── NARRATIVE ── */
+.narrative{max-width:740px}
+.narrative h3{font-size:11px;font-family:var(--ff-mono);letter-spacing:.15em;text-transform:uppercase;color:var(--red);margin:52px 0 20px;display:flex;align-items:center;gap:14px}
+.narrative h3::before{content:'';display:block;width:20px;height:1px;background:var(--red)}
+.narrative p{font-size:17px;line-height:1.85;color:rgba(232,224,212,.85);margin-bottom:22px}
+.narrative .pull{margin:32px 0}
+
+/* ── CYCLE DIAGRAM ── */
+.cycle{display:flex;flex-wrap:wrap;gap:2px;margin:36px 0}
+.c-item{background:var(--bg3);border:1px solid var(--border);padding:12px 16px;font-family:var(--ff-mono);font-size:10px;letter-spacing:.07em;color:var(--muted);flex:1;min-width:110px}
+.c-item.hl{border-color:var(--border-red);color:var(--cream);background:rgba(192,57,43,0.07)}
+.c-arr{color:var(--red-dim);font-size:12px;align-self:center;flex-shrink:0}
+
+/* ── FOOTER ── */
+footer{padding:56px 72px;display:flex;justify-content:space-between;align-items:flex-end;background:var(--bg);border-top:1px solid var(--border)}
+.ft-title{font-size:26px;font-style:italic;color:var(--cream);margin-bottom:6px}
+.ft-sub{font-family:var(--ff-mono);font-size:10px;letter-spacing:.14em;color:var(--muted)}
+.ft-r{font-family:var(--ff-mono);font-size:9px;letter-spacing:.12em;color:var(--muted);text-align:right;line-height:1.9}
+
+/* ── FADE IN ── */
+.fi{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.fi.v{opacity:1;transform:translateY(0)}
+
+/* ── MATERIAL DOTS ── */
+.dot-list{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin:28px 0}
+.dot-item{background:var(--bg3);border:1px solid var(--border);padding:16px 20px;font-size:13px;color:var(--muted);display:flex;align-items:center;gap:10px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--red);flex-shrink:0}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  nav{padding:0 20px}.nav-links{gap:14px}
+  section{padding:60px 22px}.hero{padding:56px 22px 60px}
+  footer{padding:44px 22px;flex-direction:column;gap:22px;align-items:flex-start}
+  .props-grid,.layers-grid,.pitch-layers,.archetypes,.slides-grid,.studio-grid,.dot-list{grid-template-columns:1fr}
+  .ref-card{grid-template-columns:50px 1fr;grid-template-rows:auto auto auto}
+  .ref-col:nth-child(3),.ref-col:nth-child(4){border-right:none}
+  .hero-bg{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">Palamós · 2026</span>
+  <ul class="nav-links">
+    <li><a href="#pitch">The Pitch</a></li>
+    <li><a href="#territory">Territory</a></li>
+    <li><a href="#references">References</a></li>
+    <li><a href="#studio">Studio</a></li>
+    <li><a href="#outline">Outline</a></li>
+    <li><a href="#narrative">Narrative</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg">PALAMOS</div>
+  <div class="hero-label">Marine &amp; Fisherman's Centre · Costa Brava, Catalonia</div>
+  <h1>Architecture<br><em>That Emerges</em></h1>
+  <div class="hero-rule"></div>
+  <p class="hero-tag">A Mechanism Grown, Not Assembled — A Continuous Morphogenesis</p>
+</div>
+
+<!-- THE PITCH -->
+<section id="pitch">
+  <div class="s-label">The Pitch</div>
+  <h2 class="s-title">The Shrimp as a System of Forces</h2>
+
+  <div class="pitch-statement fi">
+    <p>The project begins with an investigation that <strong>reconstructs the shrimp as a system</strong> — and how it operates as an ecosystem. Understood not as form, but as a system of forces: <strong>Filtering · Anchoring · Aggregation · Growth.</strong></p>
+
+    <div class="pull">"I Deconstruct these Forces and translate them into an Élan Vital → the Spontaneous Morphogenesis where the Project is no longer a Fixed Object, but emerges as a Continuous Process of Becoming."</div>
+
+    <p>Woods operates at the edge of architecture, where building is no longer the objective, and the drawing becomes the primary site of investigation. <strong>Architecture as a Condition. Architectural Laboratories.</strong></p>
+  </div>
+
+  <div class="pitch-layers fi">
+    <div class="pitch-layer">
+      <div class="pitch-layer-n">01</div>
+      <div class="pitch-layer-t">A Grounded Substrate</div>
+      <p class="pitch-layer-d">The geological datum — quarry stone, earth line, the rock that holds everything else. The building touches the ground once, deliberately, at the earth line.</p>
+    </div>
+    <div class="pitch-layer">
+      <div class="pitch-layer-n">02</div>
+      <div class="pitch-layer-t">A Vertical Scaffold of Evolving Structures</div>
+      <p class="pitch-layer-d">The platform system — adapting with tides, seasons, catch volumes. Infrastructure that metabolises, not a building that stands still.</p>
+    </div>
+    <div class="pitch-layer">
+      <div class="pitch-layer-n">03</div>
+      <div class="pitch-layer-t">Interface of Human Labour meets Ecological Cycles</div>
+      <p class="pitch-layer-d">The productive threshold — Llotja, fisherman's scaffold, marine research. The place where human work and natural time negotiate.</p>
+    </div>
+  </div>
+
+  <div class="pull fi" style="max-width:800px">"The Result is a Metabolic Section through Territory — the drawing is not a representation of Palamós, but a cut through its vital forces: filtering, anchoring, aggregation, growth."</div>
+</section>
+
+<!-- CORE PROPOSITIONS -->
+<section id="concepts">
+  <div class="s-label">I — Conceptual Core</div>
+  <h2 class="s-title">The Four Propositions</h2>
+  <div class="props-grid fi">
+    <div class="prop"><p>"Architecture Then Emerges — Like a crust over the Sea. A Mechanism grown not Assembled. A continuous Morphogenesis."</p></div>
+    <div class="prop"><p>"The Section is not a Representation of Palamós, but a Cut through its Vital Forces."</p></div>
+    <div class="prop"><p>"The fisherman doesn't inhabit a fixed Structure — he operates within a field of evolving scaffolds where platforms extend, react and Adapt to tides and Time."</p></div>
+    <div class="prop"><p>"Our Centre is a bridge between two extractions: the quarry &amp; the shrimp."</p></div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="s-label">On Utopia</div>
+  <div class="pull fi" style="max-width:780px">"Utopia → not interesting unless it Responds to A very Specific Moment in Time." The Rational → The Egg. Utopia is a tool, not an endpoint. It must be grounded in the precise ecological, economic and social crisis of the Mediterranean fishing coast — not generic idealism.</div>
+
+  <div class="divider"></div>
+  <div class="s-label">On Language</div>
+  <div class="dot-list fi">
+    <div class="dot-item"><span class="dot"></span>"A Language: outside–inside. The structure that Connects Boundaries."</div>
+    <div class="dot-item"><span class="dot"></span>"The small surface that includes the Universe."</div>
+    <div class="dot-item"><span class="dot"></span>"There's a phase where the Project itself Starts Deciding Materiality — Not The Architect, But the Language."</div>
+    <div class="dot-item"><span class="dot"></span>"A Ramp wants to be A Ramp. A Stair wants to be A Stair." (after Louis Kahn)</div>
+    <div class="dot-item"><span class="dot"></span>"The radicality of One Element that can SHAPE the Idea of a Project."</div>
+    <div class="dot-item"><span class="dot"></span>"Focus on Systems — an infrastructure that can Host Plug-in Devices."</div>
+  </div>
+</section>
+
+<!-- TERRITORY -->
+<section id="territory">
+  <div class="s-label">II — Site</div>
+  <h2 class="s-title">The Territorial Logic: From Rock to Sea</h2>
+  <div class="layers-grid fi">
+    <div class="layer">
+      <div class="layer-n">01</div>
+      <div class="layer-t">The Quarry</div>
+      <div class="layer-s">The Scar — 20th century</div>
+      <p class="layer-d">A void left by rock extraction. Not a problem to be solved but a spatial resource — a volume of possibility defined entirely by the act of removal. The earth line begins here.</p>
+    </div>
+    <div class="layer">
+      <div class="layer-n">02</div>
+      <div class="layer-t">The Port</div>
+      <div class="layer-s">The Interface — Royal Port, 1279</div>
+      <p class="layer-d">Seven centuries of productive exchange. La Llotja still functions. Not a museum of fishing culture — the culture itself, built and ongoing.</p>
+    </div>
+    <div class="layer">
+      <div class="layer-n">03</div>
+      <div class="layer-t">The Canyon</div>
+      <div class="layer-s">The Invisible Site — 400–1500 m deep</div>
+      <p class="layer-d">The Palamós submarine canyon: inaccessible, yet structuring everything — shrimp migration, tidal current, geological memory. The project's Piranesian dimension.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="s-label">Urban Strategy</div>
+  <div class="dot-list fi">
+    <div class="dot-item"><span class="dot"></span>Re-stitch the industrial port back to the Natural Landscape</div>
+    <div class="dot-item"><span class="dot"></span>Quarry void → field of Acupuncture Devices</div>
+    <div class="dot-item"><span class="dot"></span>Net-repair sheds, salt-drying platforms, marine observatory (GIMBA), seasonal market</div>
+    <div class="dot-item"><span class="dot"></span>Lifting Up the Greenery as a Hygiene Urban Strategy</div>
+    <div class="dot-item"><span class="dot"></span>Mirror/light device: reflecting sunlight into the garden from the handrail grid</div>
+    <div class="dot-item"><span class="dot"></span>The Terrazzo elevated, shifting wall garden (2nd fl)</div>
+  </div>
+</section>
+
+<!-- TEMPORAL FRAMEWORK -->
+<section id="time">
+  <div class="s-label">III — Time</div>
+  <h2 class="s-title">Time as Method — Three Postures</h2>
+  <div class="cycle fi">
+    <div class="c-item">Optimisation</div><div class="c-arr">→</div>
+    <div class="c-item">Restabilisation</div><div class="c-arr">→</div>
+    <div class="c-item">Acceleration</div><div class="c-arr">→</div>
+    <div class="c-item">Experimentation</div><div class="c-arr">→</div>
+    <div class="c-item hl">Chaos / Emergence</div><div class="c-arr">→</div>
+    <div class="c-item">Institutionalisation</div><div class="c-arr">→</div>
+    <div class="c-item">Stabilisation</div><div class="c-arr">→</div>
+    <div class="c-item">Breakdown</div><div class="c-arr">→</div>
+    <div class="c-item">Phase-out</div>
+  </div>
+  <div class="archetypes fi">
+    <div class="archetype">
+      <span class="arch-icon">⚡</span>
+      <div class="arch-label">The Accelerator</div>
+      <div class="arch-t">Challenge of Urgency</div>
+      <p class="arch-d">Works within constraints of what exists — quarry stone, port infrastructure — transforming them into primary material resource. No new extraction.</p>
+      <div class="arch-ex">↳ Rotor Deconstruction, Brussels — Reclaimed Materials</div>
+    </div>
+    <div class="archetype">
+      <span class="arch-icon">✊</span>
+      <div class="arch-label">The Activist</div>
+      <div class="arch-t">Resistance Through Space</div>
+      <p class="arch-d">Architecture grows as scar tissue onto existing fabric — not repairing damage but making it productive. The quarry is inhabited, not healed.</p>
+      <div class="arch-ex">↳ Lebbeus Woods — Drawing as primary site of investigation</div>
+    </div>
+    <div class="archetype">
+      <span class="arch-icon">🌱</span>
+      <div class="arch-label">The Ancestor</div>
+      <div class="arch-t">Long-Term Thinking</div>
+      <p class="arch-d">A building on a fishing coast must be designed for the fishermen who are not yet born. Cathedral thinking. Reconnecting with natural systems.</p>
+      <div class="arch-ex">↳ Roman Krznaric, The Good Ancestor — Anupama Kundoo</div>
+    </div>
+  </div>
+</section>
+
+<!-- REFERENCES — ALL 29, ONE BY ONE -->
+<section id="references">
+  <div class="s-label">IV — References</div>
+  <h2 class="s-title">All References, One by One</h2>
+  <p class="ref-intro">Every reference extracted from both sketchbook batches, numbered sequentially and grouped by theme. Each card shows the reference name &amp; category, core concept, project application, and exact imagery required.</p>
+
+  <!-- CATEGORY: MORPHOGENESIS & RADICAL FORM -->
+  <div class="ref-category-header">Morphogenesis &amp; Radical Form</div>
+
+  <div class="ref-card fi">
+    <div class="ref-num">01</div>
+    <div class="ref-col">
+      <div class="ref-col-head">Reference</div>
+      <div class="ref-name">Lebbeus Woods<br>Berlin Free Zone</div>
+      <span class="ref-tag">1990</span>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Core Concept</div>
+      <p class="ref-body">Parasitic structures grafted onto the ruins of the Berlin Wall — architecture as scar tissue, simultaneously resistance and regeneration. Woods operates at the edge of architecture, where building is no longer the objective and the drawing becomes the primary site of investigation.</p>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Project Application</div>
+      <p class="ref-body">The quarry as "The Scar" invites a Woodsian reading: programme grows into the void's edges, preserving the mark of extraction. The project's investigative drawings (not representations, but cuts through vital forces) are Architectural Laboratories in the Woods sense.</p>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Required Imagery</div>
+      <p class="ref-img">Woods' Berlin Free Zone drawings — explosive organic line quality. The wall-scar relationship. Annotated structural perspective drawings showing force-lines.</p>
+    </div>
+  </div>
+
+  <div class="ref-card fi">
+    <div class="ref-num">02</div>
+    <div class="ref-col">
+      <div class="ref-col-head">Reference</div>
+      <div class="ref-name">Lebbeus Woods<br>Inhabiting the Quake</div>
+      <span class="ref-tag">Zagreb, 1995</span>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Core Concept</div>
+      <p class="ref-body">Structures inserted into earthquake-damaged buildings — forms that respond to forces rather than ignore them. Architecture as a condition of trauma and resilience simultaneously. "Architecture as a Condition."</p>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Project Application</div>
+      <p class="ref-body">Precedent for the section that "cuts through vital forces" — the project's sections operate like Woods' drawings: diagrams of energy, not passive form representations. The section as the architectural proposition itself.</p>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Required Imagery</div>
+      <p class="ref-img">Zagreb drawings showing parasitic insertions with force-diagrams. The notation systems Woods invented. Side-by-side comparison: his drawing vs. your section.</p>
+    </div>
+  </div>
+
+  <div class="ref-card fi">
+    <div class="ref-num">03</div>
+    <div class="ref-col">
+      <div class="ref-col-head">Reference</div>
+      <div class="ref-name">Giovanni Battista Piranesi<br><em>Carceri d'Invenzione</em></div>
+      <span class="ref-tag">1745–1761</span>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Core Concept</div>
+      <p class="ref-body">Impossible architectural sections depicting space through structural impossibility and infinite regression. "Machines of Space." Infinite Prisons. Impossible Sections. The section as a spatial imagination tool, not a construction document.</p>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Project Application</div>
+      <p class="ref-body">The deep underwater canyon (400–1500 m) is the Piranesian dimension — inaccessible, imagined, communicable only through extreme or impossible section. The project's canyon section is a Carceri: a spatial argument about depth and scale.</p>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Required Imagery</div>
+      <p class="ref-img">2–3 Carceri engravings — maximum vertical depth, bridges, ropes, platforms. Also Campo Marzio plan fragments. Placed alongside your canyon section drawing.</p>
+    </div>
+  </div>
+
+  <div class="ref-card fi">
+    <div class="ref-num">04</div>
+    <div class="ref-col">
+      <div class="ref-col-head">Reference</div>
+      <div class="ref-name">Archigram — No. 1<br>Plug-in City</div>
+      <span class="ref-tag">1961 / 1964</span>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Core Concept</div>
+      <p class="ref-body">Infrastructure as a living, growing organism — the city as metabolism that evolves rather than being fixed. "An infrastructure that can host plug-in devices." The host structure is permanent; the plug-ins are replaceable and adaptable.</p>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Project Application</div>
+      <p class="ref-body">The fishing platform infrastructure as a Plug-in system: the horizontal diaphragm is the host; the seasonal drying racks, net sheds, and market stalls are the plug-ins. Focus on systems, not shapes (Eugene's feedback).</p>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Required Imagery</div>
+      <p class="ref-img">Archigram No. 1 cover. Peter Cook — Plug-in City section (1964). Ron Herron — Walking City. Your own infrastructure diagram with plug-in devices labelled.</p>
+    </div>
+  </div>
+
+  <div class="ref-card fi">
+    <div class="ref-num">05</div>
+    <div class="ref-col">
+      <div class="ref-col-head">Reference</div>
+      <div class="ref-name">Constant Nieuwenhuys<br>New Babylon</div>
+      <span class="ref-tag">1956–1974</span>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Core Concept</div>
+      <p class="ref-body">A vast nomadic megastructure — an infrastructure for drift, play, and unplanned inhabitation. Utopia that responds to a very specific moment in time: post-war, Situationist, the dawn of automation. "The Rational → The Egg." Utopia is only interesting when grounded in a precise historical condition.</p>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Project Application</div>
+      <p class="ref-body">The project's utopian dimension (evolving scaffolds, acupuncture field) must be grounded in the specific crisis of Mediterranean fishing — not generic idealism. Constant's model: large-scale infrastructure hosting small-scale, unpredictable inhabitation.</p>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Required Imagery</div>
+      <p class="ref-img">New Babylon red metal models — sectional diagrams of the megastructure. Constant's paintings/drawings of life inside. The New Babylon map overlaid on Dutch landscape.</p>
+    </div>
+  </div>
+
+  <div class="ref-card fi">
+    <div class="ref-num">06</div>
+    <div class="ref-col">
+      <div class="ref-col-head">Reference</div>
+      <div class="ref-name">Henri Bergson<br>Élan Vital</div>
+      <span class="ref-tag">Creative Evolution, 1907</span>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Core Concept</div>
+      <p class="ref-body">The vital impulse — a creative force that drives evolution not through mechanism but through spontaneous becoming. Life as process, not product. Form emerges; it is not designed. The élan vital generates morphogenesis.</p>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Project Application</div>
+      <p class="ref-body">"I Deconstruct these Forces and translate them into an Élan Vital → the Spontaneous Morphogenesis." The shrimp's system forces (filtering, anchoring, aggregation, growth) ARE the project's élan vital — the generative energy translated into architectural form.</p>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Required Imagery</div>
+      <p class="ref-img">Bergson portrait / book cover of Creative Evolution. A diagram of élan vital as force-field. Your shrimp-force diagram alongside the Bergson concept — a two-image comparison.</p>
+    </div>
+  </div>
+
+  <!-- CATEGORY: PRODUCTIVE INFRASTRUCTURE -->
+  <div class="ref-category-header">Productive Infrastructure &amp; Floating Thresholds</div>
+
+  <div class="ref-card fi">
+    <div class="ref-num">07</div>
+    <div class="ref-col">
+      <div class="ref-col-head">Reference</div>
+      <div class="ref-name">Aldo Rossi<br>Teatro del Mondo</div>
+      <span class="ref-tag">Venice, 1979</span>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Core Concept</div>
+      <p class="ref-body">A floating theatre moored in the Venice lagoon for the Biennale. Ephemeral cultural infrastructure that occupies the waterfront without fixing permanently to land — neither sea nor city, belonging to both.</p>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Project Application</div>
+      <p class="ref-body">Direct model for the acupuncture devices: temporary, lightly landed, seasonally occupied structures that re-stitch the port to the natural landscape without the permanence of a building. The center as a moored proposition.</p>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Required Imagery</div>
+      <p class="ref-img">Archival photos of Teatro del Mondo floating in the Venice lagoon. The building being towed to its mooring. Plan and axonometric. Your acupuncture point diagram in comparison.</p>
+    </div>
+  </div>
+
+  <div class="ref-card fi">
+    <div class="ref-num">08</div>
+    <div class="ref-col">
+      <div class="ref-col-head">Reference</div>
+      <div class="ref-name">Aldo van Eyck<br>Amsterdam Orphanage</div>
+      <span class="ref-tag">1960 · Modularity</span>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Core Concept</div>
+      <p class="ref-body">A single structural bay (the dome-lit square room) repeated to create a complex, child-scale urban fabric. The module that organises everything — from detail to city. Every child gets the same quality of space regardless of location. Structural democracy.</p>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Project Application</div>
+      <p class="ref-body">"Try to have a Module that organises Everything." The fishing platform module (a dock section of fixed dimension) is the Van Eyck dome — the fundamental unit from which the entire infrastructure is composed, repeated, varied, and assembled.</p>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Required Imagery</div>
+      <p class="ref-img">Orphanage plan showing the module clearly. Interior photograph of the dome-lit room. Axonometric showing the repetition pattern. Your modular platform diagram in comparison.</p>
+    </div>
+  </div>
+
+  <div class="ref-card fi">
+    <div class="ref-num">09</div>
+    <div class="ref-col">
+      <div class="ref-col-head">Reference</div>
+      <div class="ref-name">Enric Miralles<br>David Hägney Photographs</div>
+      <span class="ref-tag">Palamós Llotja</span>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Core Concept</div>
+      <p class="ref-body">Miralles copied Hägney's documentary photographs of the Llotja as a design instrument — drawing over them, distorting and overlaying to understand the building's vital forces rather than its geometry. Analysis through photographic re-drawing.</p>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Project Application</div>
+      <p class="ref-body">Establishes the methodological precedent. La Llotja is the Productive Layer. The photographic study grounds the project's analysis in the fisherman's actual space — smell, sound, light, movement — not abstract form.</p>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Required Imagery</div>
+      <p class="ref-img">Hägney's original B&amp;W Llotja photographs + Miralles' hand-drawn overlays/copies side by side. The Llotja interior during the auction.</p>
+    </div>
+  </div>
+
+  <div class="ref-card fi">
+    <div class="ref-num">10</div>
+    <div class="ref-col">
+      <div class="ref-col-head">Reference</div>
+      <div class="ref-name">VIVAS Architecture<br>Gradient Project</div>
+      <span class="ref-tag">Spatial Sequence</span>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Core Concept</div>
+      <p class="ref-body">A sectional gradient bridging landscape to interior: entrance as buffer, gallery as threshold, cantilever as solar instrument. All windows same size: a democratic, modular facade. Entrance = Buffer → Gallery.</p>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Project Application</div>
+      <p class="ref-body">Provides the spatial sequence prototype: Landscape → Buffer → Gallery → Programme. The cantilever walkway orients to the sun, becoming a solar instrument in summer. Same-size openings create the modular facade logic.</p>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Required Imagery</div>
+      <p class="ref-img">VIVAS sections showing the gradient. Facade with same-size windows. Plan showing buffer/gallery sequence. Your own gradient section in comparison.</p>
+    </div>
+  </div>
+
+  <!-- CATEGORY: MODULARITY & SYSTEM -->
+  <div class="ref-category-header">Modularity &amp; System Logic</div>
+
+  <div class="ref-card fi">
+    <div class="ref-num">11</div>
+    <div class="ref-col">
+      <div class="ref-col-head">Reference</div>
+      <div class="ref-name">Jože Plečnik<br>Ljubljana Urbanism</div>
+      <span class="ref-tag">Modular Tectonic</span>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Core Concept</div>
+      <p class="ref-body">Plečnik's urban interventions in Ljubljana are a masterclass in modular repetition: the same column, the same detail, the same constructive logic used across different scales and programmes to create a coherent city fabric. The module becomes the organising intelligence of the city.</p>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Project Application</div>
+      <p class="ref-body">"Try to have a Module that organises Everything." Plečnik proves that a single tectonic unit — carefully chosen — can scale from the doorknob to the urban block. The project's fishing platform module must do the same.</p>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Required Imagery</div>
+      <p class="ref-img">Plečnik's Ljubljana: Triple Bridge, covered market, cemetery at Žale. Details of repeated column capitals. Plan showing urban grid coherence across different programmes.</p>
+    </div>
+  </div>
+
+  <!-- CATEGORY: SITE / LANDSCAPE / ECOLOGY -->
+  <div class="ref-category-header">Site, Landscape &amp; Ecology</div>
+
+  <div class="ref-card fi">
+    <div class="ref-num">12</div>
+    <div class="ref-col">
+      <div class="ref-col-head">Reference</div>
+      <div class="ref-name">Jørn Utzon<br>Can Lis</div>
+      <span class="ref-tag">Mallorca, 1973</span>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Core Concept</div>
+      <p class="ref-body">Utzon's house on the Majorcan cliff, built from local sandstone. Every room frames a precise view of the Mediterranean. The house does not decorate its site — it is continuous with it. Stone from the cliff; openings that frame the sea.</p>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Project Application</div>
+      <p class="ref-body">The project's Catalan coastal condition demands the same discipline: quarry stone (local), precise framing of the sea and canyon, the building as extension of the cliff rather than an object placed on it. Can Lis proves this is possible.</p>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Required Imagery</div>
+      <p class="ref-img">Can Lis exterior — sandstone volumes on the cliff. Interior view through the precise rectangular opening to the Mediterranean. Plan showing the sequence of framed views.</p>
+    </div>
+  </div>
+
+  <div class="ref-card fi">
+    <div class="ref-num">13</div>
+    <div class="ref-col">
+      <div class="ref-col-head">Reference</div>
+      <div class="ref-name">Batlle i Roig<br>Sementiri (Cemetery)</div>
+      <span class="ref-tag">Evolution over Time</span>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Core Concept</div>
+      <p class="ref-body">Batlle i Roig's cemetery landscapes are designed to evolve — planted, growing, changing with seasons and years. Form is not fixed at the moment of construction. The cemetery as living landscape: architecture that ages gracefully and productively.</p>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Project Application</div>
+      <p class="ref-body">The project's acupuncture devices must be designed to evolve — changing configuration with seasons, growing as the programme demands, being productive in the same sense. The quarry as a living landscape, not a fixed void.</p>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Required Imagery</div>
+      <p class="ref-img">Batlle i Roig cemetery — landscape views showing trees growing among graves. Plan showing the planted grid. Before/after photographs showing evolution over 10 years.</p>
+    </div>
+  </div>
+
+  <div class="ref-card fi">
+    <div class="ref-num">14</div>
+    <div class="ref-col">
+      <div class="ref-col-head">Reference</div>
+      <div class="ref-name">Kongjian Yu<br>The Sponge City</div>
+      <span class="ref-tag">Urban Hydrology</span>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Core Concept</div>
+      <p class="ref-body">Urban landscape strategy working with hydrological cycles — absorbing floodwater, filtering run-off, reconnecting cities to their water systems. Design the ground not as a surface to be waterproofed, but as a system that works with water.</p>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Project Application</div>
+      <p class="ref-body">The canyon and tidal fluctuation are the site's hydrological forces. The project's ground plane is designed as a sponge — absorbing tidal variation, channelling quarry run-off, making water visible as a productive material.</p>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Required Imagery</div>
+      <p class="ref-img">Sponge City strategy diagram. Before/after aerial of a Sponge City project in China. Water flow diagram for the Palamós site — tidal zone / quarry run-off / canyon.</p>
+    </div>
+  </div>
+
+  <div class="ref-card fi">
+    <div class="ref-num">15</div>
+    <div class="ref-col">
+      <div class="ref-col-head">Reference</div>
+      <div class="ref-name">Enric Miralles<br>Alicante Project</div>
+      <span class="ref-tag">To verify</span>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Core Concept</div>
+      <p class="ref-body">Miralles' work in Alicante (project to be verified) — likely a coastal or civic project demonstrating Miralles' method of embedding the programme within the landscape's existing forces rather than imposing a formal object.</p>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Project Application</div>
+      <p class="ref-body">Miralles as the primary methodological ancestor — the drawing-over method (Hägney), the section as vital cut, the programme grown from the site. The Alicante project shows this operating in a Mediterranean coastal condition similar to Palamós.</p>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Required Imagery</div>
+      <p class="ref-img">⚠ Verify specific project with tutor. Once confirmed: site photographs, Miralles' sections and plans, construction photographs showing material relationship to ground.</p>
+    </div>
+  </div>
+
+  <!-- CATEGORY: LOW-TECH / CLIMATE -->
+  <div class="ref-category-header">Low-Tech &amp; Climate Intelligence</div>
+
+  <div class="ref-card fi">
+    <div class="ref-num">16</div>
+    <div class="ref-col">
+      <div class="ref-col-head">Reference</div>
+      <div class="ref-name">Perraudin &amp; Jourda<br>Maison Serre</div>
+      <span class="ref-tag">Lyon, 1984</span>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Core Concept</div>
+      <p class="ref-body">A greenhouse envelope wraps a conventional stone house — a climatic buffer zone that is neither fully inside nor outside. Low-tech, material-honest. Climate zones as the architecture itself, not as mechanical services.</p>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Project Application</div>
+      <p class="ref-body">The productive programme (net-repair, catch-sorting, boat maintenance) lives in greenhouse spaces — climate zones between the quarry's thermal mass and the sea air. Inhabitable climate buffers, not conditioned interiors.</p>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Required Imagery</div>
+      <p class="ref-img">Maison Serre exterior — greenhouse envelope on stone house. Interior section showing the double-skin and the inhabited buffer. Material detail of steel-and-glass envelope.</p>
+    </div>
+  </div>
+
+  <div class="ref-card fi">
+    <div class="ref-num">17</div>
+    <div class="ref-col">
+      <div class="ref-col-head">Reference</div>
+      <div class="ref-name">Lacaton &amp; Vassal<br>Maison Latapie</div>
+      <span class="ref-tag">Bordeaux, 1993</span>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Core Concept</div>
+      <p class="ref-body">A cheap polycarbonate greenhouse attached to an existing house, doubling the inhabited surface at minimal cost. Proof that climate zones can be inhabited — not merely serviced. Maximum space for minimum resource. Low-tech as conceptual position.</p>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Project Application</div>
+      <p class="ref-body">Applied to the fisherman's productive spaces: simple, cheap, reversible enclosures that extend programme into the landscape without permanence. The Latapie logic applied at the port scale.</p>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Required Imagery</div>
+      <p class="ref-img">Both faces of Maison Latapie — the conventional street facade and the transparent polycarbonate face. Cross-section. Interior of the inhabited greenhouse — living room in winter light.</p>
+    </div>
+  </div>
+
+  <!-- CATEGORY: MATERIAL WISDOM -->
+  <div class="ref-category-header">Material Wisdom &amp; Tectonic Intelligence</div>
+
+  <div class="ref-card fi">
+    <div class="ref-num">18</div>
+    <div class="ref-col">
+      <div class="ref-col-head">Reference</div>
+      <div class="ref-name">Anupama Kundoo<br>Wall House</div>
+      <span class="ref-tag">Auroville, India, 2000</span>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Core Concept</div>
+      <p class="ref-body">A house built around a single massive earth wall using local materials and vernacular techniques. Architecture that reconnects to geological and material time. The Ancestor archetype made concrete: a building that will not become waste.</p>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Project Application</div>
+      <p class="ref-body">Embodies the Ancestor archetype and the "earth line" in the section — the load-bearing wall descends to earth, anchoring the building to its geological substrate (quarry stone). Material palette: clay + sand + aggregate + lime.</p>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Required Imagery</div>
+      <p class="ref-img">Wall House section showing the earth wall. Detail photograph of the construction process. View of the wall in landscape. The earth line visible in cross-section.</p>
+    </div>
+  </div>
+
+  <div class="ref-card fi">
+    <div class="ref-num">19</div>
+    <div class="ref-col">
+      <div class="ref-col-head">Reference</div>
+      <div class="ref-name">Katsura Imperial Villa<br>Wood / Rock Joint</div>
+      <span class="ref-tag">Kyoto · Tectonic Detail</span>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Core Concept</div>
+      <p class="ref-body">At Katsura, stone stepping stones and wood floors meet at a precise, celebrated joint — the tectonic meeting of two materials as a moment of design intensity. The joint as the architecture.</p>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Project Application</div>
+      <p class="ref-body">The "earth line" in the section — the moment where the load-bearing wall (stone/earth) meets the wood beam structure above. This joint is celebrated, not concealed. Interpolation between Space &amp; Structure.</p>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Required Imagery</div>
+      <p class="ref-img">Close-up photographs of the stone/wood joint at Katsura. Plan showing the approach sequence. Interior showing the floor transition from stone to wood.</p>
+    </div>
+  </div>
+
+  <div class="ref-card fi">
+    <div class="ref-num">20</div>
+    <div class="ref-col">
+      <div class="ref-col-head">Reference</div>
+      <div class="ref-name">Clotet Busquets<br>Casa en Puteleria</div>
+      <span class="ref-tag">Catalan Vernacular</span>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Core Concept</div>
+      <p class="ref-body">Catalan vernacular modernism — the reinterpretation of local building tradition through precise, minimal material intelligence. The local palette (clay, lime, aggregate, stone) handled with contemporary rigour.</p>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Project Application</div>
+      <p class="ref-body">Grounds the project in the local architectural culture of the Costa Brava. The material palette (clay + sand + aggregate + lime + terrazzo + wood beam) draws on the same Catalan vernacular intelligence.</p>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Required Imagery</div>
+      <p class="ref-img">Exterior and interior photographs of the house. Material details — lime plaster, stone base, timber. Site plan showing relationship to landscape.</p>
+    </div>
+  </div>
+
+  <div class="ref-card fi">
+    <div class="ref-num">21</div>
+    <div class="ref-col">
+      <div class="ref-col-head">Reference</div>
+      <div class="ref-name">Rotor Deconstruction<br>Brussels</div>
+      <span class="ref-tag">Reclaimed Materials</span>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Core Concept</div>
+      <p class="ref-body">A practice dedicated to careful deconstruction and redistribution of building components — reclaimed materials as the primary architectural resource. Werkstatt (workshop) / tijdelike hotelkamer (temporary hotel room): architecture of reuse.</p>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Project Application</div>
+      <p class="ref-body">Operative reference for the Accelerator archetype and the material strategy: the quarry's extracted stone and the port's demolished infrastructure become the project's primary material. The void as material archive.</p>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Required Imagery</div>
+      <p class="ref-img">Rotor material catalogues — photographed reclaimed components. A deconstruction in progress. Before/after of a reclaimed structural element in new use.</p>
+    </div>
+  </div>
+
+  <!-- CATEGORY: LONG-TERM THINKING -->
+  <div class="ref-category-header">Long-Term Thinking &amp; Ecological Ethics</div>
+
+  <div class="ref-card fi">
+    <div class="ref-num">22</div>
+    <div class="ref-col">
+      <div class="ref-col-head">Reference</div>
+      <div class="ref-name">Roman Krznaric<br><em>The Good Ancestor</em></div>
+      <span class="ref-tag">2020</span>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Core Concept</div>
+      <p class="ref-body">A philosophical argument for long-term thinking: the obligation to design for future generations. Cathedral thinking. Reconnecting with natural systems. Acorn brain (short-term) vs. mushroom brain (long-term).</p>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Project Application</div>
+      <p class="ref-body">A centre for fisherman culture on an ecologically threatened coast must be designed for the fishermen who are not yet born. The project is a good ancestor: built from local material, structured by geological time, designed to evolve.</p>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Required Imagery</div>
+      <p class="ref-img">Book cover. The acorn brain vs. mushroom brain diagram. One page excerpt on cathedral thinking. Your hydrological diagram showing the 50-year scenario.</p>
+    </div>
+  </div>
+
+  <!-- CATEGORY: TECTONIC PRECEDENTS -->
+  <div class="ref-category-header">Tectonic Precedents &amp; Structural Logic</div>
+
+  <div class="ref-card fi">
+    <div class="ref-num">23</div>
+    <div class="ref-col">
+      <div class="ref-col-head">Reference</div>
+      <div class="ref-name">Franco Albini<br>Il Museo del Tesoro</div>
+      <span class="ref-tag">Genova, 1956</span>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Core Concept</div>
+      <p class="ref-body">A museum carved into rock beneath the Cathedral of San Lorenzo — structure is both display device and spatial definer. Visible electrical and structural systems define the atmosphere. Interpolation between Space &amp; Structure.</p>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Project Application</div>
+      <p class="ref-body">Direct tectonic precedent: visible electrical structure defining space, white doors embracing wood — all noted in the structural section. The project's interiors make their own logic visible. Structure is not hidden; it is the spatial argument.</p>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Required Imagery</div>
+      <p class="ref-img">Interior photographs of Il Museo del Tesoro — the hanging display system. Section showing rock/museum relationship. Detail of the structural/electrical integration.</p>
+    </div>
+  </div>
+
+  <div class="ref-card fi">
+    <div class="ref-num">24</div>
+    <div class="ref-col">
+      <div class="ref-col-head">Reference</div>
+      <div class="ref-name">Oscar Niemeyer<br>Pilotis / Elevated Plan</div>
+      <span class="ref-tag">Ground Liberation</span>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Core Concept</div>
+      <p class="ref-body">The elevated plan: pilotis lifting the building off the ground, freeing the earth plane and creating a continuous landscape beneath. The freed ground as the primary act — the building as a hovering proposition.</p>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Project Application</div>
+      <p class="ref-body">Informs the Platform Concept: the building is held above the quarry floor and tidal zone, which flow beneath continuously. "The one-legged terrace — a two-level platform, so the handrail doesn't distort the view."</p>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Required Imagery</div>
+      <p class="ref-img">Niemeyer building on pilotis — reflected plan showing freed ground. Your structural section showing the platform concept — horizontal diaphragm above, tidal zone below.</p>
+    </div>
+  </div>
+
+  <div class="ref-card fi">
+    <div class="ref-num">25</div>
+    <div class="ref-col">
+      <div class="ref-col-head">Reference</div>
+      <div class="ref-name">Sáenz de Oiza<br>Torres Blancas</div>
+      <span class="ref-tag">Madrid, 1969</span>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Core Concept</div>
+      <p class="ref-body">"There's a phase in Project Development where the Project itself Starts Deciding Materiality — Not The Architect, But the Language." Torres Blancas: the circular concrete balconies emerge inevitably from the logic of in-situ construction. Form and structure are inseparable.</p>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Project Application</div>
+      <p class="ref-body">The moment in the Palamós project when the section begins to determine the material — when the platform width determines the beam depth, the tidal datum determines the foundation type. The project asking for its own materiality (CLT? Steel? Concrete?).</p>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Required Imagery</div>
+      <p class="ref-img">Torres Blancas facade — the circular balconies. Detail of the concrete extrusion. Section showing how the balcony form emerges from the structural logic.</p>
+    </div>
+  </div>
+
+  <div class="ref-card fi">
+    <div class="ref-num">26</div>
+    <div class="ref-col">
+      <div class="ref-col-head">Reference</div>
+      <div class="ref-name">Louis Kahn<br>"A Brick Wants to Be a Brick"</div>
+      <span class="ref-tag">Material Honesty</span>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Core Concept</div>
+      <p class="ref-body">Materials and forms have inherent desires — formal logics that the architect listens to rather than overrides. Honest architecture emerges from this listening. "A Ramp wants to be A Ramp. A Stair wants to be A Stair."</p>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Project Application</div>
+      <p class="ref-body">The project's material decision (CLT? Steel? Concrete?) must emerge from listening. The tidal zone asks for concrete; the upper programme asks for wood; the platform asks for steel. "The staircase shifts from wooden interior into steel light structure — the dialogue between interior design and structure."</p>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Required Imagery</div>
+      <p class="ref-img">Kahn — Salk Institute (concrete as it wants to be). Detail of a Kahn brick joint. Your material diagram — showing what each zone of the building asks for.</p>
+    </div>
+  </div>
+
+  <!-- CATEGORY: REPRESENTATION -->
+  <div class="ref-category-header">Representation &amp; Information Design</div>
+
+  <div class="ref-card fi">
+    <div class="ref-num">27</div>
+    <div class="ref-col">
+      <div class="ref-col-head">Reference</div>
+      <div class="ref-name">Edward Tufte<br><em>Envisioning Information</em></div>
+      <span class="ref-tag">Infographics</span>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Core Concept</div>
+      <p class="ref-body">Layered information design: showing multiple variables simultaneously in a single dense image without losing clarity. The Minard map as the gold standard. Data density as a virtue.</p>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Project Application</div>
+      <p class="ref-body">Governs the representation strategy. The metabolic section through territory must carry multiple simultaneous layers: material, sound, smell, programme, tidal cycle, ecological calendar. One drawing, many readings.</p>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Required Imagery</div>
+      <p class="ref-img">Envisioning Information cover. The Minard map (Napoleon's march). Your own multi-layered analytical section — with Tufte's principles applied.</p>
+    </div>
+  </div>
+
+  <div class="ref-card fi">
+    <div class="ref-num">28</div>
+    <div class="ref-col">
+      <div class="ref-col-head">Reference</div>
+      <div class="ref-name">Jože Plečnik (Design Concept)<br>"Jude Bach — Right Hand of G"</div>
+      <span class="ref-tag">Unresolved · Verify</span>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Core Concept</div>
+      <p class="ref-body">Noted alongside Plečnik: "Jude Bach → the Right hand of G." Possibly J.S. Bach as a model of modular compositional logic (counterpoint as analogy for architectural module) — or Josef Gočár, or another figure. Requires verification with tutor (Patrick?).</p>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Project Application</div>
+      <p class="ref-body">If Bach: the compositional module — the repeating motif in counterpoint, varied but structurally constant — as an analogy for the architectural module that organises everything. The fugue as modular infrastructure.</p>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Required Imagery</div>
+      <p class="ref-img">⚠ Verify reference with Patrick / Miguel before sourcing. Once confirmed: relevant work or score diagram alongside modular plan diagram.</p>
+    </div>
+  </div>
+
+  <div class="ref-card fi">
+    <div class="ref-num">29</div>
+    <div class="ref-col">
+      <div class="ref-col-head">Reference</div>
+      <div class="ref-name">Enric Miralles (General)<br>Alicante / Animism</div>
+      <span class="ref-tag">Architecture as Condition</span>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Core Concept</div>
+      <p class="ref-body">"Architecture As A Structure of the Place — from Condition to Structure — in Animism." Miralles understood buildings as living, site-specific organisms. Architecture doesn't represent the place; it becomes the place. Animism: the spirit of the site becomes the structural logic.</p>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Project Application</div>
+      <p class="ref-body">The shrimp sketch with "Animism" — the shrimp's biological forces (filtering, anchoring, aggregation, growth) are the animist spirit of the site. Architecture that channels this spirit rather than overriding it with compositional intent.</p>
+    </div>
+    <div class="ref-col">
+      <div class="ref-col-head">Required Imagery</div>
+      <p class="ref-img">Miralles' most organic site-specific drawings — his analytical sketches where site forces become architectural lines. Your own shrimp-force drawing alongside Miralles' annotated site diagrams.</p>
+    </div>
+  </div>
+
+</section>
+
+<!-- STUDIO NOTES -->
+<section id="studio">
+  <div class="s-label">V — Studio</div>
+  <h2 class="s-title">Tutor Feedback &amp; Design Decisions</h2>
+
+  <div class="studio-grid fi">
+    <div class="studio-card">
+      <div class="studio-who">Eugene — May 15</div>
+      <div class="studio-card note-quote">"Your Danger is Shapes. Focus on Systems."</div>
+      <ul>
+        <li>A lattice — one way to have light. Dominate the Language.</li>
+        <li>E-Motions… "Steriotense" — find the core.</li>
+        <li>When you want to say something, think of the Best Way to say it.</li>
+        <li>Nothing is Impossible. Try! Copy is Not Easy.</li>
+        <li>Infrastructure that can Host Plug-in Devices.</li>
+      </ul>
+    </div>
+    <div class="studio-card">
+      <div class="studio-who">Miguel — May (date)</div>
+      <div class="studio-card note-quote">"Find your own rules — but think of how your rules touch the Ground."</div>
+      <ul>
+        <li>References: Aldo van Eyck Orphanage (Modularity)</li>
+        <li>Can Lis — Jørn Utzon (Mallorca)</li>
+        <li>Enric Miralles — Alicante</li>
+        <li>Batlle i Roig — Sementiri (Evolution over Time)</li>
+        <li>Try to have a Module that organises Everything.</li>
+      </ul>
+    </div>
+    <div class="studio-card">
+      <div class="studio-who">Design Decisions — Materiality</div>
+      <div class="studio-card note-quote">"The Rooms → Make the Best in the World."</div>
+      <ul>
+        <li>CLT? + Steel structure? or Concrete?</li>
+        <li>How the Boats? — be careful with overhangs</li>
+        <li>Pergolas → a Better Solution than overhangs</li>
+        <li>Burned Earth Brick / Terrazzo floor / Wood Beam</li>
+        <li>The staircase shifts from wood (interior) → Steel Light Structure</li>
+        <li>The Dialogue between Interior Design and Structure</li>
+      </ul>
+    </div>
+    <div class="studio-card">
+      <div class="studio-who">Design Notes — The One Element</div>
+      <div class="studio-card note-quote">"How a Sculpture can Make A Difference in An Abandoned public Space."</div>
+      <ul>
+        <li>One Mirror / one pergola / Detached Balcony / one foundation / one window / one wall</li>
+        <li>"The radicality of One Element that can SHAPE the Idea of a Project."</li>
+        <li>The one-legged terrace → two-level platform, so the handrail doesn't distort the view</li>
+        <li>Lifting Up the Greenery as a Hygiene Urban Strategy</li>
+        <li>Mirror-faced Curtain: reflecting sunlight into the garden from the handrail-to-window grid</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="s-label">Spatial Observations</div>
+  <div class="design-chips fi">
+    <div class="chip"><strong>The Overlooked Boundary</strong>The boundary that exists between places — Garden · House · City — can be an opportunity. Operate between the window.</div>
+    <div class="chip"><strong>The Window as Threshold</strong>A light wall with transparent carpentry can elevate the House-Garden-City relationship. A window double-and-a-half of a floor height. The handrail becomes the street.</div>
+    <div class="chip"><strong>The Pixelated House</strong>Living with a Chicken. A window as furniture. The interior as a collection of precisely-sized openings, each framing a specific relationship to the outside.</div>
+    <div class="chip"><strong>Architecture as Condition</strong>From Condition to Structure in Animism. The shrimp's forces become the building's structural logic. The building is a condition of the site — not placed on it, but grown from it.</div>
+    <div class="chip"><strong>A Language</strong>Outside → Inside. The structure that connects boundaries. The small surface that includes the Universe.</div>
+    <div class="chip"><strong>Modularity</strong>"Pure Modular — Dios Ayuda!" Try to have a module that organises everything — from the doorknob to the platform width to the urban grid.</div>
+  </div>
+</section>
+
+<!-- PRESENTATION OUTLINE -->
+<section id="outline">
+  <div class="s-label">VI — Presentation</div>
+  <h2 class="s-title">Slide-by-Slide Outline — 20 Slides</h2>
+  <div class="slides-grid fi">
+
+    <div class="slide"><div class="slide-n">Slide 01</div><div class="slide-t">Architecture That Emerges — A Marine Centre for Palamós</div><ul><li>Title + full-bleed aerial</li><li>Subtitle: A Mechanism Grown, Not Assembled</li></ul><div class="slide-img"><span>📷 Aerial — quarry, port, sea simultaneously</span></div></div>
+
+    <div class="slide"><div class="slide-n">Slide 02</div><div class="slide-t">The Pitch — The Shrimp as a System of Forces</div><ul><li>Filtering · Anchoring · Aggregation · Growth</li><li>Not form but a system — Élan Vital → Spontaneous Morphogenesis</li><li>A Continuous Process of Becoming</li></ul><div class="slide-img"><span>📐 Your shrimp-force diagram</span><span>📷 Bergson concept diagram</span></div></div>
+
+    <div class="slide"><div class="slide-n">Slide 03</div><div class="slide-t">The Metabolic Section — Three Layers</div><ul><li>Grounded Substrate / Vertical Scaffold / Interface of Labour+Ecology</li><li>The section as cut through vital forces — not representation</li></ul><div class="slide-img"><span>📐 Your metabolic section — all three layers</span><span>📷 Piranesi — Carceri plate (depth)</span></div></div>
+
+    <div class="slide"><div class="slide-n">Slide 04</div><div class="slide-t">Three Sites, One Territory: From Rock to Sea</div><ul><li>The Quarry (Scar) / The Port (Interface, 1279) / The Canyon (Invisible, 400–1500m)</li><li>Bridge between two extractions: quarry &amp; shrimp</li></ul><div class="slide-img"><span>📐 Axonometric — three layers</span><span>📷 Quarry aerial + oceanographic canyon section</span></div></div>
+
+    <div class="slide"><div class="slide-n">Slide 05</div><div class="slide-t">How Does It Smell? How Does It Sound?</div><ul><li>Analysis beyond the visual — sensory, material, acoustic</li><li>Hägney photographs studied by Miralles</li><li>Tufte's layered information design</li></ul><div class="slide-img"><span>📷 Hägney Llotja photo + Miralles overlay</span><span>📐 Tufte-style multi-layer analytical drawing</span></div></div>
+
+    <div class="slide"><div class="slide-n">Slide 06</div><div class="slide-t">The Llotja — Architecture as Productive Infrastructure</div><ul><li>La Llotja: not a museum — the culture itself, functioning</li><li>The Productive Layer of the territorial logic</li></ul><div class="slide-img"><span>📷 Llotja interior — auction in progress</span><span>📐 Plan + section of existing Llotja</span></div></div>
+
+    <div class="slide"><div class="slide-n">Slide 07</div><div class="slide-t">The Fisherman Doesn't Inhabit a Fixed Structure</div><ul><li>Evolving scaffolds: platforms, ropes, racks</li><li>Archigram: infrastructure as living organism</li><li>Constant: New Babylon — infrastructure hosting unpredictable life</li></ul><div class="slide-img"><span>📷 Archigram Plug-in City section</span><span>📷 Constant — New Babylon model</span><span>📷 Palamós fishing platforms</span></div></div>
+
+    <div class="slide"><div class="slide-n">Slide 08</div><div class="slide-t">The Module that Organises Everything</div><ul><li>Jože Plečnik: one module from doorknob to city</li><li>Aldo van Eyck Orphanage: the dome-lit bay as fundamental unit</li><li>The fishing platform module as structural democracy</li></ul><div class="slide-img"><span>📷 Plečnik Ljubljana — Triple Bridge detail</span><span>📷 Van Eyck Orphanage plan + dome-lit room</span><span>📐 Your platform module diagram</span></div></div>
+
+    <div class="slide"><div class="slide-n">Slide 09</div><div class="slide-t">The Void as Activation Field</div><ul><li>The quarry: not a problem — a spatial resource</li><li>Lebbeus Woods: scar tissue / Batlle i Roig: landscape evolution</li><li>Acupuncture devices connecting port to landscape</li></ul><div class="slide-img"><span>📷 Lebbeus Woods — Berlin Free Zone</span><span>📷 Batlle i Roig — Sementiri landscape</span><span>📷 Palamós quarry — scale, texture</span></div></div>
+
+    <div class="slide"><div class="slide-n">Slide 10</div><div class="slide-t">A Bridge Between Two Extractions</div><ul><li>Aldo Rossi — Teatro del Mondo: ephemeral waterfront infrastructure</li><li>Centre at the threshold — neither quarry nor port</li><li>Utopia responds to a specific moment: the fishing economy crisis</li></ul><div class="slide-img"><span>📷 Teatro del Mondo floating, Venice 1979</span><span>📐 Your massing diagram bridging quarry and port</span></div></div>
+
+    <div class="slide"><div class="slide-n">Slide 11</div><div class="slide-t">Architecture That Emerges — Morphogenesis</div><ul><li>A Mechanism grown, not assembled</li><li>Élan Vital → Spontaneous Morphogenesis (Bergson)</li><li>Archigram + Woods: infrastructure as organism</li></ul><div class="slide-img"><span>📷 Lebbeus Woods — Inhabiting the Quake</span><span>📷 Natural crust/barnacle formation — metaphor</span><span>📐 Morphogenesis diagram — forces → form</span></div></div>
+
+    <div class="slide"><div class="slide-n">Slide 12</div><div class="slide-t">Focus on Systems — Plug-in Devices</div><ul><li>Eugene: "Your Danger is Shapes — Focus on Systems"</li><li>Infrastructure that can host plug-in devices</li><li>The lattice as a light device / Can Lis: framed views</li></ul><div class="slide-img"><span>📐 Systems diagram — host infrastructure + plug-in devices</span><span>📷 Can Lis — sandstone volumes on cliff, framed sea view</span></div></div>
+
+    <div class="slide"><div class="slide-n">Slide 13</div><div class="slide-t">Low-Tech as Conceptual Position</div><ul><li>Perraudin &amp; Jourda — Maison Serre (greenhouse buffer)</li><li>Lacaton &amp; Vassal — Maison Latapie (climate zones inhabited)</li><li>Programme lives between quarry thermal mass and sea air</li></ul><div class="slide-img"><span>📷 Maison Serre — double skin</span><span>📷 Maison Latapie — polycarbonate face</span><span>📐 Your climate zone section</span></div></div>
+
+    <div class="slide"><div class="slide-n">Slide 14</div><div class="slide-t">Three Postures Toward Time</div><ul><li>The Accelerator (Rotor) / The Activist (Woods) / The Ancestor (Krznaric)</li><li>Cathedral thinking — designing for future fishermen</li><li>Kongjian Yu — Sponge City: ground that works with hydrology</li></ul><div class="slide-img"><span>📐 Your cycle diagram — redrawn cleanly</span><span>📷 Rotor / Kundoo Wall House / Krznaric book</span><span>📷 Sponge City before/after aerial</span></div></div>
+
+    <div class="slide"><div class="slide-n">Slide 15</div><div class="slide-t">Landscape → Buffer → Gallery → Programme</div><ul><li>VIVAS: gradient not boundary</li><li>Entrance = Buffer / Gallery = threshold / Walkway = solar instrument</li><li>One-legged terrace — handrail doesn't distort the view</li></ul><div class="slide-img"><span>📷 VIVAS Architecture — gradient section</span><span>📐 Your gradient section</span><span>📐 One-legged terrace sketch → built detail</span></div></div>
+
+    <div class="slide"><div class="slide-n">Slide 16</div><div class="slide-t">The Earth Line — Space and Structure Interpolated</div><ul><li>Franco Albini: visible structure defines space</li><li>Katsura Villa: wood/rock joint as tectonic celebration</li><li>Staircase: wood interior → steel light structure</li></ul><div class="slide-img"><span>📷 Albini — Il Museo del Tesoro interior</span><span>📷 Katsura — wood/rock joint detail</span><span>📐 Your material section — earth line, wall, beam</span></div></div>
+
+    <div class="slide"><div class="slide-n">Slide 17</div><div class="slide-t">The Platform Concept — Like Pilotis, But Tidal</div><ul><li>Niemeyer's pilotis — freeing the ground plane</li><li>Torres Blancas: project deciding its own materiality</li><li>CLT? Steel? Concrete? — the language asks for it</li></ul><div class="slide-img"><span>📷 Niemeyer on pilotis / Torres Blancas facade</span><span>📐 Structural section — diaphragm, earth line, tidal zone</span></div></div>
+
+    <div class="slide"><div class="slide-n">Slide 18</div><div class="slide-t">The Invisible Site — 400 to 1500 Metres Deep</div><ul><li>The canyon: Piranesian dimension — cannot be visited, must be felt</li><li>GIMBA marine research connection</li><li>The small surface that includes the Universe</li></ul><div class="slide-img"><span>📷 Oceanographic section — Palamós Canyon</span><span>📷 Piranesi — maximum vertical depth plate</span><span>📐 Your section extending downward to the canyon</span></div></div>
+
+    <div class="slide"><div class="slide-n">Slide 19</div><div class="slide-t">The Radicality of One Element</div><ul><li>"One Element can SHAPE the Idea of a Project"</li><li>One mirror / one pergola / one wall / one window</li><li>How a Sculpture can Make A Difference in an Abandoned Public Space</li></ul><div class="slide-img"><span>📷 A single mirror or pergola in public space — to find</span><span>📐 Your single-element diagrams — the one-legged terrace</span></div></div>
+
+    <div class="slide"><div class="slide-n">Slide 20</div><div class="slide-t">A Continuous Process of Becoming</div><ul><li>Return to The Pitch: not a fixed object — a continuous process</li><li>The fisherman's scaffold as architectural argument</li><li>The Rooms → Make the Best in the World</li></ul><div class="slide-img"><span>📐 Full-bleed metabolic section — the vital cut</span><span>📷 Palamós port at dawn — atmospheric, evocative</span></div></div>
+
+  </div>
+</section>
+
+<!-- NARRATIVE -->
+<section id="narrative">
+  <div class="s-label">VII — Narrative</div>
+  <h2 class="s-title">Palamós: A Mechanism Grown, Not Assembled</h2>
+
+  <div class="narrative fi">
+
+    <h3>Prologue: The Section Before the Plan</h3>
+    <div class="pull">"The section is not a representation of Palamós. It is a cut through the town's vital forces."</div>
+    <p>This project does not begin with a plan. It begins with a cut. The section cuts through what aerial photography cannot capture: the geological pressure of the quarry's exposed rock face, the centuries of accumulated exchange at the royal port, the invisible abyss of an underwater canyon that drops from four hundred to fifteen hundred metres beneath the surface. To draw the section of this place is to render visible the forces that operate below, within, and against the ground. This is the methodological proposition from which everything else follows.</p>
+
+    <h3>I. The Shrimp as a System of Forces</h3>
+    <p>The project begins with an investigation that reconstructs the shrimp as a system — not as a form, but as a system of forces: filtering, anchoring, aggregation, growth. These are the ecological logics that have structured the port of Palamós for seven centuries. They are also, this project argues, the architectural logics of the building.</p>
+    <div class="pull">"I Deconstruct these Forces and translate them into an Élan Vital — the Spontaneous Morphogenesis where the Project is no longer a Fixed Object, but emerges as a Continuous Process of Becoming."</div>
+    <p>In Henri Bergson's sense, the élan vital is the creative impulse that drives evolution: not mechanical assembly, but spontaneous becoming. The shrimp does not design its shell. The shell emerges from the pressure of water, the force of current, the imperatives of growth and camouflage. Architecture that takes this process seriously stops asking "what should this building look like?" and starts asking "what forces are already operating here, and how do I translate them into space?"</p>
+
+    <h3>II. The Territorial Logic: From Rock to Sea</h3>
+    <p>Palamós is not one site. It is three sites forced into coexistence by the Costa Brava's geography. <strong>The Quarry — The Scar</strong>: a void left by rock extraction — a spatial resource defined entirely by the act of removal. <strong>The Port — The Interface</strong>: the Royal Port since 1279. La Llotja, the fish market that still functions on the port's edge, is not a monument to fishing — it is fishing itself, built and ongoing. <strong>The Canyon — The Invisible Site</strong>: dropping from four hundred to fifteen hundred metres beneath the bay, the Palamós submarine canyon structures everything — shrimp migration, tidal current, geological memory. It is the project's Piranesian dimension: its impossible section, its machine of space that can only be drawn, never entered.</p>
+    <p>The centre proposed here occupies the threshold between these three territorial systems. In the simplest terms: <em>a bridge between two extractions — the quarry and the shrimp.</em></p>
+
+    <h3>III. The Module that Organises Everything</h3>
+    <p>Jože Plečnik spent decades proving that a single module — carefully chosen and consistently applied — can organise a city. His Ljubljana is coherent not because it follows a master plan, but because the same tectonic logic operates from the column capital to the urban threshold. Aldo van Eyck's Amsterdam Orphanage made the same argument at building scale: the dome-lit square bay, repeated and varied, creates a spatial fabric of extraordinary richness from a single unit. "Try to have a module that organises everything," the tutor advised. The fishing platform module — its width determined by the boat beam, its depth by the catch volume, its height by the tidal variation — is this project's dome-lit bay. Everything else follows from it.</p>
+
+    <h3>IV. Three Postures Toward Time</h3>
+    <p><strong>The Accelerator</strong> — Rotor Deconstruction's method: reclaim what already exists. The quarry's stone and the port's dismantled infrastructure become the primary material resource. <strong>The Activist</strong> — Lebbeus Woods's argument: the drawing is the primary site of investigation; building is not the objective. Architecture as a condition, not a product. <strong>The Ancestor</strong> — Roman Krznaric's cathedral thinking: design for the fishermen who are not yet born. Anupama Kundoo's Wall House models what this looks like in built form. Kongjian Yu's Sponge City demonstrates it at urban scale: design the ground as a system that works with water, not against it. This project is all three simultaneously.</p>
+
+    <h3>V. The Language Decides</h3>
+    <p>"There is a phase in project development where the project itself starts deciding materiality — not the architect, but the language." Torres Blancas: the circular concrete balconies emerge inevitably from the logic of in-situ construction. Kahn: a ramp wants to be a ramp; a stair wants to be a stair. In Palamós, the tidal zone asks for concrete; the upper productive programme asks for timber; the platform cantilever asks for steel. The staircase shifts from wood interior to steel light structure — the dialogue between interior design and structure made visible. Franco Albini demonstrated in Il Museo del Tesoro that this visibility is not a technical necessity but a spatial argument: the structure IS the space.</p>
+
+    <h3>VI. The Radicality of One Element</h3>
+    <p>"How a sculpture can make a difference in an abandoned public space." One mirror. One pergola. One foundation. One window. One wall. The quarry does not need to be filled — it needs one precisely placed element that transforms how it is understood. The radicality of the single element: it can shape the idea of an entire project. The one-legged terrace — a two-level platform, positioned so the handrail does not distort the view of the sea. The mirror-faced curtain that reflects sunlight into the garden from the window grid. The module that organises everything. A small surface that includes the Universe.</p>
+
+    <h3>Epilogue: A Continuous Process of Becoming</h3>
+    <div class="pull">"The fisherman's scaffold teaches us that this is not a romantic proposition but a technical one. The platforms that have served the port of Palamós for centuries have been continuously rebuilt, extended, repaired, and adapted. They are not monuments; they are instruments. And they are, nonetheless, architecture."</div>
+    <p>Architecture then emerges — like a crust over the sea. Not from a brief, not from a formal ambition. From the compression of forces: the geological pressure of the quarry's exposed face, the tidal rhythm of the port's productive life, the invisible weight of the canyon's depth, the accumulated intelligence of the fisherman's scaffold, the seven-century memory of the royal port, and the ecological urgency of a Mediterranean sea under accelerating pressure.</p>
+    <p>A mechanism grown, not assembled. A continuous morphogenesis. The Rooms — make the best in the world.</p>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="ft-title">Architecture That Emerges</div>
+    <div class="ft-sub">Marine &amp; Fisherman's Centre · Palamós, Costa Brava · 2026</div>
+  </div>
+  <div class="ft-r">
+    29 References · 20 Slides · 2 Sketchbook Batches<br>
+    Tutor Feedback: Eugene + Miguel<br>
+    Compiled May 2026
+  </div>
+</footer>
+
+<script>
+const fi=document.querySelectorAll('.fi');
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('v');obs.unobserve(e.target)}})},{threshold:.06});
+fi.forEach(e=>obs.observe(e));
+const secs=document.querySelectorAll('section[id]');
+const links=document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',()=>{let cur='';secs.forEach(s=>{if(window.scrollY>=s.offsetTop-70)cur=s.id});links.forEach(a=>{a.style.color=a.getAttribute('href')==='#'+cur?'var(--cream)':''})},{passive:true});
+</script>
+</body>
+</html>
